@@ -1,0 +1,26 @@
+ame: Build ePandit IME
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup AutoHotkey
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/AutoHotkey/AutoHotkey/releases/download/v1.1.37.02/AutoHotkey_1.1.37.02.zip" -OutFile "ahk.zip"
+          Expand-Archive ahk.zip -DestinationPath "C:\ahk"
+
+      - name: Compile Script
+        run: |
+          C:\ahk\Compiler\Ahk2Exe.exe /in ePandit_Portable.ahk /out ePandit_Portable.exe
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: ePandit-IME
+          path: ePandit_Portable.exe
